@@ -1,5 +1,5 @@
 # Cybersecurity : CSN150
-Project: ESP32 XXXXXXXX
+Project: ESP32 CameraWebServer
 
 ## Purpose
 Set up ESP32 and Arduino enviornment. Execute sketch " Wifiscanner". 
@@ -18,14 +18,18 @@ Set up ESP32 and Arduino enviornment. Execute sketch " Wifiscanner".
 ##### AI GPTs used
 
 ## Steps I followed
-1. Write the steps you followed here.  This way you can keep track of where you might have messed up if the project does not work. 
+1. In my Arduino IDE, i went to file > examples> ESP32>Camera>CameraWebServer
+2. I customize the SSID and Password
+3. In the setup, I remove the following lines: WIFI. Begin(ssid, password) ; while (WiFi.status() !=WL_CONNECTED) delay(500); Serial.print (".") ; Serial.println(""); Serial.println("WiFi connected");
+4. I added the following: WiFi.softAP(ssid, password) ;
 
 ## Problems and Solutions
 Note your problems or errors here.  Google any error you may come across, and not what you tried (even if it does not work), and what was the final answer. Document your errors and solutions that worked for you.  
 
-**Problem:** E (485) camera: Camera probe failed with error 0x105(ESP_ERR_NOT_FOUND)
-Camera init failed with error 0x105
-**Solution:**
+**Problem:** camera: Camera probe failed with error 0x106(ESP_ERR_NOT_FOUND)
+Camera init failed with error 0x106
+**Solution:** In Aduino IDE, i clicked the board_config.h tab and made sure #define CAMERA_MODEL_AI_THINKER is uncommented and all other #define CAMERA_MODEL_ lines are commented out with //.
+I watched a youtube video that helped me solve the probelm,
 
 ### Example Problem
 **Problem:** Arduino code will not load on ESP32 Cam.
