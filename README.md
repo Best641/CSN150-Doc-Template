@@ -33,6 +33,8 @@ Build an ESP32 Wireless Recon & Rogue Access Point Monitor
 Unsecured or unauthorized 2.4 GHz wireless networks including rogue access points and excessive deauthentication traffic can expose local clients to credential interception and man-in-the-middle attacks. This project uses an ESP32 microcontroller in promiscuous mode to capture and parse 802.11 management frames ( beacons and deauthentication frames) in real time.
 ## Screenshot
 <img width="958" height="486" alt="Screenshot 2026-12-17 162046" src="https://github.com/user-attachments/assets/f9690392-06b0-4938-96a3-302da9295a77" />
+## DIAGRAM
+<img width="2706" height="266" alt="gemini-mermaid" src="https://github.com/user-attachments/assets/cf995e64-c172-4762-ae6a-405752a32dd1" />
 
 
 
