@@ -1,8 +1,8 @@
 # Cybersecurity : CSN150
-Project: ESP32 CameraWebServer
+Final Project: Defensive 2.4 GHz 802.11 wireless monitoring in an isolated personal lab environment
 
 ## Purpose
-Set up ESP32 and Arduino enviornment. Execute sketch " Wifiscanner". 
+Build an ESP32 Wireless Recon & Rogue Access Point Monitor
 
 ## Equipment
 * [ESP32Cam](https://www.amazon.com/Aideepen-ESP32-CAM-Bluetooth-ESP32-CAM-MB-Arduino/dp/B08P2578LV/ref=sr_1_3?crid=4FY0ECFW0ZX7&keywords=ESP32+Cam&qid=1678902050&sprefix=esp32+cam%2Caps%2C240&sr=8-3)
@@ -18,21 +18,21 @@ Set up ESP32 and Arduino enviornment. Execute sketch " Wifiscanner".
 ##### AI GPTs used
 
 ## Steps I followed
-1. In my Arduino IDE, i went to file > examples> ESP32>Camera>CameraWebServer
-2. I customize the SSID and Password
-3. In the setup, I remove the following lines: WIFI. Begin(ssid, password) ; while (WiFi.status() !=WL_CONNECTED) delay(500); Serial.print (".") ; Serial.println(""); Serial.println("WiFi connected");
-4. I added the following: WiFi.softAP(ssid, password) ;
+1. open esp32-wifi-monitor.ino in the Arduino IDE
+2. Install ESP32 Board Support: Open tools>Board>Boards Manager, search for esp32, and install the official Espressif package
+3. Edit LAB-SSID and Authorized BSSID in esp32-wifi-monitor.ino to match my isolated test access point.
+4. Plugged the ESP32 into your computer via data-capable USB cable, selected the right board and serial port and clicked Uploaded
+5. Opened the Serial Monitor at "115200" baud to observe live beacons, probe requests, hidden SSIDs and alerts.
 
 ## Problems and Solutions
-Note your problems or errors here.  Google any error you may come across, and not what you tried (even if it does not work), and what was the final answer. Document your errors and solutions that worked for you.  
 
-**Problem:** camera: Camera probe failed with error 0x106(ESP_ERR_NOT_FOUND)
-Camera init failed with error 0x106
-**Solution:** In Aduino IDE, i clicked the board_config.h tab and made sure #define CAMERA_MODEL_AI_THINKER is uncommented and all other #define CAMERA_MODEL_ lines are commented out with //.
-I watched a youtube video that helped me solve the probelm,
-
-### Example Problem
-**Problem:** Arduino code will not load on ESP32 Cam.
-**Solution:** Camera drivers were incorrect I needed to install the driver: [https://www.wch-ic.com/downloads/CH341SER_ZIP.html](https://github.com/martin-ger/esp32_nat_router).  I used file, "CH341SER.ZIP" and it worked.
+*Serial Port Missing / Upload Timeout: Verify the USB cable carries data ( not power-only) and hold the "BOOT" button while tapping "RST" if automatic reset fails.
+*2.4 GHz Channel Noise : hopping across channels 1-11 in dense areas generates heavy background traffic. Filtering strictly to management frames and matching against "LAB_SSID" and "Authorized_BSSID" keeps alerts focused
 
 ## Final Report
+Unsecured or unauthorized 2.4 GHz wireless networks including rogue access points and excessive deauthentication traffic can expose local clients to credential interception and man-in-the-middle attacks. This project uses an ESP32 microcontroller in promiscuous mode to capture and parse 802.11 management frames ( beacons and deauthentication frames) in real time.
+## Screenshot
+<img width="958" height="486" alt="Screenshot 2026-12-17 162046" src="https://github.com/user-attachments/assets/f9690392-06b0-4938-96a3-302da9295a77" />
+
+
+
